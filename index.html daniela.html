@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Store | Hardware & Setup Gear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #090b10;
+            --bg-card: #121622;
+            --bg-glass: rgba(18, 22, 34, 0.85);
+            --primary: #00f0ff;
+            --secondary: #8a2be2;
+            --accent: #ff2a5f;
+            --whatsapp: #25d366;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .glow-bg {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        .glow-1 { top: -100px; left: -100px; background: var(--secondary); }
+        .glow-2 { bottom: 10%; right: -100px; background: var(--primary); }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 8%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 0.4rem; }
+        .logo span:last-child { color: var(--primary); }
+        .nav-right { display: flex; align-items: center; gap: 2rem; }
+        .navbar nav { display: flex; gap: 1.8rem; }
+        .navbar a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        .navbar a:hover { color: var(--primary); }
+
+        /* Botón Carrito en Navbar */
+        .cart-btn {
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: var(--text-main);
+            padding: 0.55rem 1rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.25s;
+        }
+        .cart-btn:hover { background: rgba(0, 240, 255, 0.22); transform: translateY(-1px); }
+        .cart-count {
+            background: var(--primary);
+            color: #05070a;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.1rem 0.45rem;
+            border-radius: 50px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 8%;
+        }
+
+        .hero-content { max-width: 780px; }
+        .badge {
+            display: inline-block;
+            padding: 0.45rem 1rem;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.2rem; }
+        .text-gradient { background: linear-gradient(90deg, var(--primary), #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--text-muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto 2rem; }
+
+        .countdown-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.2rem 2rem;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .countdown-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; color: var(--text-muted); }
+        #timer { font-family: 'JetBrains Mono', monospace; font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 700; color: var(--primary); text-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
+
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary, .btn-secondary { padding: 0.95rem 2rem; border-radius: 12px; font-weight: 700; text-decoration: none; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), #0099ff); color: #05070a; box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 240, 255, 0.5); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+        /* Catálogo + Buscador y Filtros */
+        .productos { padding: 4rem 8%; }
+        .section-header { text-align: center; margin-bottom: 2.2rem; }
+        .subtitle { color: var(--primary); font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; }
+        .section-header h2 { font-size: 2.3rem; font-weight: 800; margin-top: 0.3rem; }
+
+        .catalogo-controles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            background: var(--bg-card);
+            padding: 1rem 1.2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .filtros-grupo { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .filtro-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.55rem 1.1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .filtro-btn:hover { color: var(--text-main); border-color: rgba(0, 240, 255, 0.35); }
+        .filtro-btn.activo {
+            background: var(--primary);
+            color: #05070a;
+            border-color: var(--primary);
+            font-weight: 700;
+        }
+
+        .buscador-box { position: relative; min-width: 240px; flex-grow: 1; max-width: 320px; }
+        .buscador-input {
+            width: 100%;
+            background: #0b0e15;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.25s;
+        }
+        .buscador-input:focus { border-color: var(--primary); }
+
+        .grid-productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; overflow: hidden; position: relative; display: flex; flex-direction: column; transition: transform 0.3s ease, border-color 0.3s ease; }
+        .card.oculto { display: none; }
+        .card:hover { transform: translateY(-6px); border-color: rgba(0, 240, 255, 0.4); }
+        .card-top { position: absolute; top: 1rem; left: 1rem; z-index: 2; }
+        .tag-descuento { background: var(--accent); color: white; font-size: 0.75rem; font-weight: 800; padding: 0.35rem 0.8rem; border-radius: 8px; }
+        .tag-descuento.combo { background: linear-gradient(90deg, #8a2be2, #ec4899); }
+
+        .img-container { width: 100%; height: 220px; overflow: hidden; background: #1a2030; }
+        .producto-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .card:hover .producto-img { transform: scale(1.06); }
+
+        .card-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .categoria { font-size: 0.78rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+        .card-body h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+        .card-body p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem; flex-grow: 1; }
+
+        .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border-color); gap: 0.5rem; }
+        .precios { display: flex; flex-direction: column; }
+        .precio-antes { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+        .precio-ahora { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
+
+        .btn-comprar {
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-comprar:hover { background: var(--primary); color: #05070a; }
+        .btn-comprar.agregado { background: #10b981; color: #05070a; border-color: #10b981; }
+
+        .sin-resultados {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        /* Sección de Horarios */
+        .horarios { padding: 3rem 8% 5rem; }
+        .horario-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 24px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .estado-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .estado-badge .punto { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+        .estado-badge.abierto { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+        .estado-badge.abierto .punto { background: #10b981; box-shadow: 0 0 10px #10b981; }
+        .estado-badge.cerrado { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #f87171; }
+        .estado-badge.cerrado .punto { background: #ef4444; }
+
+        .horario-info h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.6rem; }
+        .horario-info p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .horario-lista { display: flex; flex-direction: column; gap: 0.9rem; }
+        .horario-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+        .horario-item strong { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-size: 0.9rem; }
+        .horario-item.cerrado strong { color: var(--text-muted); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* Drawer Lateral del Carrito */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .cart-overlay.abierto { opacity: 1; pointer-events: auto; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: #0e121b;
+            border-left: 1px solid var(--border-color);
+            z-index: 201;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s ease;
+            box-shadow: -10px 0 35px rgba(0, 0, 0, 0.6);
+        }
+        .cart-drawer.abierto { right: 0; }
+
+        .cart-header {
+            padding: 1.4rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h3 { font-size: 1.2rem; }
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .close-cart:hover { color: var(--text-main); }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 3rem;
+            font-size: 0.95rem;
+        }
+
+        .cart-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .cart-item-info h4 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+        .cart-item-info span { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-size: 0.88rem; }
+
+        .cart-qty { display: flex; align-items: center; gap: 0.5rem; }
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .qty-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        .cart-footer {
+            padding: 1.4rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: #0a0d14;
+        }
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+        .cart-total-row strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem;
+            color: var(--primary);
+        }
+
+        .btn-whatsapp-order {
+            width: 100%;
+            padding: 0.95rem;
+            border-radius: 12px;
+            border: none;
+            background: var(--whatsapp);
+            color: #051b0e;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.98rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-whatsapp-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+        }
+        .btn-whatsapp-order:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Botón Flotante de WhatsApp */
+        .wa-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 150;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .wa-tooltip {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid rgba(37, 211, 102, 0.4);
+            padding: 0.55rem 0.95rem;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s;
+        }
+        .wa-float:hover .wa-tooltip { transform: translateX(-4px); }
+
+        .wa-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--whatsapp);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45);
+            transition: transform 0.25s;
+        }
+        .wa-float:hover .wa-circle { transform: scale(1.08); }
+
+        /* Footer */
+        footer { background: #06080c; border-top: 1px solid var(--border-color); padding: 4rem 8% 5rem; text-align: center; }
+        .footer-content h2 { font-size: 2rem; margin-bottom: 0.8rem; }
+        .footer-content p { color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem; }
+        .social-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .social-btn { padding: 0.7rem 1.5rem; border-radius: 10px; background: var(--bg-card); color: var(--text-main); text-decoration: none; font-weight: 600; border: 1px solid var(--border-color); transition: all 0.3s; }
+        .social-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+        .divider { height: 1px; background: var(--border-color); margin: 2.5rem 0 1.5rem; }
+        .copy { font-size: 0.85rem; margin-bottom: 0 !important; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem 5%; }
+            .navbar nav { display: none; }
+            .horario-card { grid-template-columns: 1fr; padding: 1.8rem; }
+            .horario-item { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+            .wa-tooltip { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <!-- Barra Superior -->
+    <header class="navbar">
+     <button id="btn-idioma" onclick="alternarIdioma()" style="background: rgba(0,240,255,0.12); border: 1px solid rgba(0,240,255,0.35); color: #f8fafc; padding: 6px 12px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; cursor: pointer;">
+    🌐 EN
+</button>
+<div id="google_translate_element" style="display:none;"></div>
+        <div class="logo">
+            <span class="logo-icon">⚡</span> PC <span>STORE</span>
+        </div>
+        <div class="nav-right">
+            <nav>
+                <a href="#promos">Promociones</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#horarios">Horarios</a>
+                <a href="#redes">Comunidad</a>
+            </nav>
+            <button class="cart-btn" onclick="abrirCarrito()">
+                🛒 Carrito <span class="cart-count" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+    
+    <script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'es',
+            includedLanguages: 'en,es',
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+
+    function alternarIdioma() {
+        const combo = document.querySelector('.goog-te-combo');
+        const btn = document.getElementById('btn-idioma');
+        if (!combo) {
+            alert("Espera un segundo mientras carga el traductor e intenta de nuevo.");
+            return;
+        }
+        if (combo.value === 'en') {
+            combo.value = 'es';
+            btn.textContent = '🌐 EN';
+        } else {
+            combo.value = 'en';
+            btn.textContent = '🌐 ES';
+        }
+        combo.dispatchEvent(new Event('change'));
+    }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>
+    .goog-te-banner-frame, .skiptranslate { display: none !important; }
+    body { top: 0 !important; }
+</style>
+    <!-- Hero -->
+    <section class="hero" id="promos">
+        <div class="hero-content">
+            <div class="badge">🔥 OFERTA RELÁMPAGO DE LA SEMANA</div>
+            <h1>Eleva tu Setup al <span class="text-gradient">Siguiente Nivel</span></h1>
+            <p>Componentes de alto rendimiento, periféricos RGB y almacenamiento ultrarrápido con hasta <strong>30% OFF</strong>.</p>
+            
+            <div class="countdown-box">
+                <span class="countdown-label">LA PROMOCIÓN TERMINA EN:</span>
+                <div id="timer">00d : 00h : 00m : 00s</div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="https://wa.me/573117819351?text=Hola%20PC%20Store,%20quiero%20cotizar%20un%20producto" target="_blank" class="btn-primary">
+                    Cotizar por WhatsApp
+                </a>
+                <a href="#catalogo" class="btn-secondary">Ver Ofertas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo con Filtros y Buscador -->
+    <section class="productos" id="catalogo">
+        <div class="section-header">
+            <span class="subtitle">LO MÁS BUSCADO</span>
+            <h2>Ofertas Destacadas</h2>
+        </div>
+
+        <div class="catalogo-controles">
+            <div class="filtros-grupo">
+                <button class="filtro-btn activo" onclick="filtrarCategoria('todos', this)">Todos</button>
+                <button class="filtro-btn" onclick="filtrarCategoria('Periféricos', this)">Periféricos</button>
+                <button class="filtro-btn" onclick="filtrarCategoria('Almacenamiento', this)">Almacenamiento</button>
+                <button class="filtro-btn" onclick="filtrarCategoria('Accesorios', this)">Accesorios</button>
+            </div>
+            <div class="buscador-box">
+                <input type="text" id="buscador" class="buscador-input" placeholder="🔍 Buscar teclado, SSD, mouse..." oninput="aplicarFiltros()">
+            </div>
+        </div>
+
+        <div class="grid-productos" id="grid-productos">
+            <!-- Producto 1 -->
+            <div class="card" data-categoria="Periféricos" data-nombre="teclado mecanico rgb 65 switches red">
+                <div class="card-top">
+                    <span class="tag-descuento">-20% OFF</span>
+                </div>
+                <div class="img-container">
+                    <img src="img/teclado.jpg" alt="Teclado Mecánico RGB" class="producto-img" onerror="this.src='https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80'">
+                </div>
+                <div class="card-body">
+                    <span class="categoria">Periféricos</span>
+                    <h3>Teclado Mecánico RGB 65%</h3>
+                    <p>Switches Red lineales, anti-ghosting completo y cable mallado USB-C desmontable.</p>
+                    <div class="card-footer">
+                        <div class="precios">
+                            <span class="precio-antes">$250.000</span>
+                            <span class="precio-ahora">$200.000</span>
+                        </div>
+                        <button class="btn-comprar" onclick="agregarAlCarrito('Teclado Mecánico RGB 65%', 200000, this)">
+                            + Agregar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="card" data-categoria="Almacenamiento" data-nombre="ssd nvme 1tb pcie gen4 almacenamiento">
+                <div class="card-top">
+                    <span class="tag-descuento">-15% OFF</span>
+                </div>
+                <div class="img-container">
+                    <img src="img/ssd.png" alt="SSD NVMe 1TB Gen4" class="producto-img" onerror="this.src='https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80'">
+                </div>
+                <div class="card-body">
+                    <span class="categoria">Almacenamiento</span>
+                    <h3>SSD NVMe 1TB PCIe Gen4</h3>
+                    <p>Velocidad de lectura extrema hasta 5000 MB/s. Ideal para gaming y renderizado.</p>
+                    <div class="card-footer">
+                        <div class="precios">
+                            <span class="precio-antes">$380.000</span>
+                            <span class="precio-ahora">$323.000</span>
+                        </div>
+                        <button class="btn-comprar" onclick="agregarAlCarrito('SSD NVMe 1TB PCIe Gen4', 323000, this)">
+                            + Agregar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="card" data-categoria="Accesorios" data-nombre="mouse ultraligero pad xxl combo gamer">
+                <div class="card-top">
+                    <span class="tag-descuento combo">COMBO PRO</span>
+                </div>
+                <div class="img-container">
+                    <img src="img/combo.jpg" alt="Mouse Gamer + Pad XXL" class="producto-img" onerror="this.src='https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80'">
+                </div>
+                <div class="card-body">
+                    <span class="categoria">Accesorios</span>
+                    <h3>Mouse Ultraligero + Pad XXL</h3>
+                    <p>Sensor óptico 16.000 DPI, peso de 65g + Deskmat impermeable antideslizante.</p>
+                    <div class="card-footer">
+                        <div class="precios">
+                            <span class="precio-antes">$180.000</span>
+                            <span class="precio-ahora">$135.000</span>
+                        </div>
+                        <button class="btn-comprar" onclick="agregarAlCarrito('Combo Mouse + Pad XXL', 135000, this)">
+                            + Agregar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sin-resultados" id="sin-resultados">
+            No encontramos productos con ese filtro. Prueba con otro término o selecciona "Todos".
+        </div>
+    </section>
+
+    <!-- Sección de Horarios -->
+    <section class="horarios" id="horarios">
+        <div class="horario-card">
+            <div class="horario-info">
+                <div class="estado-badge" id="estado-tienda">
+                    <span class="punto"></span> Verificando horario...
+                </div>
+                <h2>Horarios de <span class="text-gradient">Atención</span></h2>
+                <p>Asesoría personalizada, envíos nacionales y entregas el mismo día.</p>
+            </div>
+
+            <div class="horario-lista">
+                <div class="horario-item">
+                    <span>Lunes a Viernes</span>
+                    <strong>9:00 AM - 7:00 PM</strong>
+                </div>
+                <div class="horario-item">
+                    <span>Sábados</span>
+                    <strong>9:00 AM - 5:00 PM</strong>
+                </div>
+                <div class="horario-item cerrado">
+                    <span>Domingos y Festivos</span>
+                    <strong>Solo mensajes (WhatsApp)</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="redes">
+        <div class="footer-content">
+            <h2>Únete a la comunidad <span class="text-gradient">PC Store</span></h2>
+            <p>Síguenos para ver ensambles personalizados, nuevos ingresos y sorteos mensuales.</p>
+
+      <div class="social-links">
+                <a href="https://www.instagram.com/daniela_cruz_c_" target="_blank" rel="noopener noreferrer" class="social-btn ig">
+                    📸 Instagram (@daniela_cruz_c_)
+                </a>
+                <a href="https://www.tiktok.com/@dani_cruz28" target="_blank" rel="noopener noreferrer" class="social-btn tt">
+                    🎵 TikTok (@dani_cruz28)
+                </a>
+            </div>
+
+        
+    </footer>
+
+    <!-- Drawer del Carrito -->
+    <div class="cart-overlay" id="cart-overlay" onclick="cerrarCarrito()"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>🛒 Tu Pedido</h3>
+            <button class="close-cart" onclick="cerrarCarrito()">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="cart-empty">Tu carrito está vacío. Agrega productos del catálogo para cotizarlos juntos.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total estimado:</span>
+                <strong id="cart-total">$0</strong>
+            </div>
+            <button class="btn-whatsapp-order" id="btn-enviar-wa" onclick="enviarPedidoWhatsApp()" disabled>
+                Enviar pedido por WhatsApp →
+            </button>
+        </div>
+    </aside>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/573117819351?text=Hola%20PC%20Store,%20necesito%20asesor%C3%ADa%20para%20mi%20setup" target="_blank" class="wa-float" aria-label="Chatear por WhatsApp">
+        <span class="wa-tooltip">¿Necesitas asesoría para tu PC?</span>
+        <div class="wa-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+        </div>
+    </a>
+
+    <script>
+        // 1. Contador regresivo
+        const duracionOferta = 3 * 24 * 60 * 60 * 1000;
+        let fechaFin = localStorage.getItem('pcStorePromoEnd');
+        if (!fechaFin || Date.now() > parseInt(fechaFin)) {
+            fechaFin = Date.now() + duracionOferta;
+            localStorage.setItem('pcStorePromoEnd', fechaFin);
+        }
+
+        function actualizarContador() {
+            const diferencia = parseInt(fechaFin) - Date.now();
+            const timerElement = document.getElementById('timer');
+            if (diferencia <= 0) {
+                timerElement.textContent = "00d : 00h : 00m : 00s";
+                return;
+            }
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+            const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+            const segundos = Math.floor((diferencia / 1000) % 60);
+            const fmt = (n) => String(n).padStart(2, '0');
+            timerElement.textContent = `${fmt(dias)}d : ${fmt(horas)}h : ${fmt(minutos)}m : ${fmt(segundos)}s`;
+        }
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+
+        // 2. Filtros y Buscador
+        let categoriaActual = 'todos';
+
+        function filtrarCategoria(categoria, boton) {
+            categoriaActual = categoria;
+            document.querySelectorAll('.filtro-btn').forEach(btn => btn.classList.remove('activo'));
+            boton.classList.add('activo');
+            aplicarFiltros();
+        }
+
+        function aplicarFiltros() {
+            const texto = document.getElementById('buscador').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.card');
+            let visibles = 0;
+
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-categoria');
+                const nombre = card.getAttribute('data-nombre');
+                const coincideCat = (categoriaActual === 'todos' || cat === categoriaActual);
+                const coincideTexto = nombre.includes(texto);
+
+                if (coincideCat && coincideTexto) {
+                    card.classList.remove('oculto');
+                    visibles++;
+                } else {
+                    card.classList.add('oculto');
+                }
+            });
+
+            document.getElementById('sin-resultados').style.display = visibles === 0 ? 'block' : 'none';
+        }
+
+        // 3. Carrito hacia WhatsApp
+        let carrito = [];
+
+        function formatoCOP(valor) {
+            return '$' + valor.toLocaleString('es-CO');
+        }
+
+        function agregarAlCarrito(nombre, precio, boton) {
+            const existente = carrito.find(item => item.nombre === nombre);
+            if (existente) {
+                existente.cantidad++;
+            } else {
+                carrito.push({ nombre, precio, cantidad: 1 });
+            }
+
+            actualizarCarritoUI();
+
+            // Feedback visual en el botón
+            const textoOriginal = boton.textContent;
+            boton.textContent = '✓ Agregado';
+            boton.classList.add('agregado');
+            setTimeout(() => {
+                boton.textContent = textoOriginal;
+                boton.classList.remove('agregado');
+            }, 900);
+        }
+
+        function cambiarCantidad(index, delta) {
+            carrito[index].cantidad += delta;
+            if (carrito[index].cantidad <= 0) {
+                carrito.splice(index, 1);
+            }
+            actualizarCarritoUI();
+        }
+
+        function actualizarCarritoUI() {
+            const contenedor = document.getElementById('cart-items');
+            const badgeCount = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+            const btnWa = document.getElementById('btn-enviar-wa');
+
+            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            const totalPrecio = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+
+            badgeCount.textContent = totalItems;
+            totalEl.textContent = formatoCOP(totalPrecio);
+            btnWa.disabled = carrito.length === 0;
+
+            if (carrito.length === 0) {
+                contenedor.innerHTML = '<p class="cart-empty">Tu carrito está vacío. Agrega productos del catálogo para cotizarlos juntos.</p>';
+                return;
+            }
+
+            contenedor.innerHTML = carrito.map((item, idx) => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.nombre}</h4>
+                        <span>${formatoCOP(item.precio)} c/u</span>
+                    </div>
+                    <div class="cart-qty">
+                        <button class="qty-btn" onclick="cambiarCantidad(${idx}, -1)">-</button>
+                        <strong>${item.cantidad}</strong>
+                        <button class="qty-btn" onclick="cambiarCantidad(${idx}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function abrirCarrito() {
+            document.getElementById('cart-overlay').classList.add('abierto');
+            document.getElementById('cart-drawer').classList.add('abierto');
+        }
+
+        function cerrarCarrito() {
+            document.getElementById('cart-overlay').classList.remove('abierto');
+            document.getElementById('cart-drawer').classList.remove('abierto');
+        }
+
+        function enviarPedidoWhatsApp() {
+            if (carrito.length === 0) return;
+
+            const telefono = "573117819351";
+            let lineas = carrito.map(item => `• ${item.cantidad}x ${item.nombre} (${formatoCOP(item.precio * item.cantidad)})`);
+            const total = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+
+            const mensaje = `Hola *PC Store*, me gustaría hacer el siguiente pedido:\n\n${lineas.join('\n')}\n\n*Total estimado:* ${formatoCOP(total)}\n\n¿Me confirman disponibilidad y envío?`;
+            window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+
+        // 4. Estado Abierto / Cerrado en tiempo real
+        function verificarHorario() {
+            const ahora = new Date();
+            const dia = ahora.getDay();
+            const hora = ahora.getHours();
+            const badge = document.getElementById('estado-tienda');
+            let abierto = false;
+
+            if (dia >= 1 && dia <= 5 && hora >= 9 && hora < 19) abierto = true;
+            if (dia === 6 && hora >= 9 && hora < 17) abierto = true;
+
+            if (abierto) {
+                badge.className = 'estado-badge abierto';
+                badge.innerHTML = '<span class="punto"></span> Abierto ahora • Respondiendo rápido';
+            } else {
+                badge.className = 'estado-badge cerrado';
+                badge.innerHTML = '<span class="punto"></span> Cerrado ahora • Déjanos tu mensaje';
+            }
+        }
+        verificarHorario();
+        setInterval(verificarHorario, 60000);
+    </script>
+
+  
+</body>
+</html>
